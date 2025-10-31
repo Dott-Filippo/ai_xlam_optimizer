@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI OPTIMIZATION — XLAM PANEL CUTTING</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app card">
+    <header class="header">
+      <img src="assets/logo.png" alt="Cavanna Strutture" class="logo"/>
+      <h1>AI OPTIMIZATION — XLAM PANEL CUTTING</h1>
+      <span class="chip">Yield: <strong id="yield">—</strong></span>
+      <span class="chip">Offcuts: <strong id="offcuts">—</strong></span>
+      <span class="chip">Defects: <strong id="defects">—</strong></span>
+      <div class="header-actions">
+        <button id="randomize">Rigenera</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="pane mainpane">
+        <div class="pane-header">
+          <h2>Anteprima pannello XLAM (trascina per ruotare) • Zoom: <span id="zoomVal">100%</span></h2>
+          <div class="zoomtools">
+            <button id="zoomOut" class="secondary">−</button>
+            <input id="zoom" type="range" min="50" max="200" step="5" value="100"/>
+            <button id="zoomIn" class="secondary">+</button>
+            <button id="resetView" class="secondary">Reset vista</button>
+          </div>
+        </div>
+        <canvas id="view" width="1400" height="700"></canvas>
+        <div class="legend">
+          <span class="swatch"></span> Linee di taglio (solo H/V)
+          <span class="dot"></span> Nodo/difetto rilevato
+          <span class="chip">Griglia: 100 mm</span>
+        </div>
+      </div>
+
+      <div class="pane sidepane">
+        <h2>Parametri</h2>
+        <div class="controls">
+          <label> Lunghezza (m) <input id="len" type="number" min="1" step="0.1" value="5.6" /></label>
+          <label> Larghezza (m) <input id="wid" type="number" min="0.1" step="0.05" value="0.9" /></label>
+          <label> Spessore (m) <input id="thk" type="number" min="0.05" step="0.01" value="0.16" /></label>
+          <label> Seed <input id="seed" type="text" value="xlam-42" /></label>
+        </div>
+        <div class="row actions">
+          <button id="apply" class="secondary">Applica</button>
+          <button id="export">Esporta dati</button>
+          <label class="import">
+            <input id="importFile" type="file" accept="application/json"/>
+            <span class="linklike" id="importBtn">Importa dati</span>
+          </label>
+        </div>
+
+        <h2 style="margin-top:14px">Difetti esclusi (auto-shift tagli)</h2>
+        <div id="defectList" class="defects"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
